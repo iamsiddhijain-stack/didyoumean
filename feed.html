@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did You Mean? — The Feed</title>
+<meta name="description" content="A gentle spell-check for the words we use about minds. Feel seen? Get seen.">
+<meta property="og:title" content="Did You Mean?">
+<meta property="og:description" content="A gentle spell-check for the words we use about minds. Feel seen? Get seen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0' fill='none' stroke='%23E5484D' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;color:#111;background-color:#fff;background-image:radial-gradient(rgba(0,0,0,.26) 1.3px,transparent 1.7px);background-size:24px 24px;background-position:12px 12px">
+
+<header style="border-bottom:1px solid rgba(0,0,0,.08)">
+  <nav aria-label="Main" style="max-width:1360px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-0.04em">
+      <svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true"><path d="M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="5" r="2" fill="#111"/><circle cx="24" cy="5" r="2" fill="#111"/></svg>
+      did you mean?
+    </a>
+    <a href="index.html" style="border:1.5px solid #111;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500">← Back home</a>
+  </nav>
+</header>
+
+<main style="max-width:1360px;margin:0 auto;padding:64px 32px 96px;display:flex;gap:64px;flex-wrap:wrap;align-items:flex-start">
+  <div style="flex:1 1 480px;min-width:0">
+    <p style="margin:0 0 12px;font-size:15px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">01 · The Feed</p>
+    <h1 style="margin:0;font-weight:300;font-size:clamp(56px,7vw,112px);line-height:.92;letter-spacing:-0.06em"><span class="serif">Swipe</span>-check<br>your feed.</h1>
+    <p style="margin:32px 0 0;max-width:520px;font-size:22px;line-height:1.3;letter-spacing:-0.02em">Six reels you've probably seen. Tap <b>Same!</b> if it sounds like you, then flip it to see what a professional actually looks for.</p>
+    <div style="margin-top:40px;display:flex;gap:10px;flex-wrap:wrap">
+      <div style="background:#FFF570;border-radius:28px;padding:24px 28px;flex:1 1 200px">
+        <p style="margin:0;font-size:56px;font-weight:300;letter-spacing:-0.06em;line-height:1">{{ sameCount }}<span style="font-size:28px">/6</span></p>
+        <p style="margin:8px 0 0;font-size:15px;font-weight:500">reels you related to</p>
+      </div>
+      <div style="background:#F0F0F0;border-radius:28px;padding:24px 28px;flex:1 1 200px">
+        <p style="margin:0;font-size:56px;font-weight:300;letter-spacing:-0.06em;line-height:1">49%</p>
+        <p style="margin:8px 0 0;font-size:15px;font-weight:500">of claims in top ADHD TikToks were accurate (UBC, 2025)</p>
+      </div>
+    </div>
+    <p style="margin:32px 0 0;font-size:14px;color:#555;max-width:480px">These reels are written by us to mirror common trends. The flip-side checklists are simplified and are not a diagnosis.</p>
+  </div>
+
+  <!-- PHONE -->
+  <div style="flex:0 0 400px;max-width:100%;margin:0 auto">
+    <div style="width:100%;max-width:400px;height:780px;box-sizing:border-box;border:10px solid #111;border-radius:56px;background:#111;overflow:hidden;position:relative;display:flex;flex-direction:column">
+      <sc-if value="{{ showReel }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;background:{{ reel.bg }};border-radius:44px;padding:28px 24px 24px;color:#111">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500">
+            <span>{{ reel.n }} / 6</span>
+            <span style="background:rgba(255,255,255,.6);border-radius:999px;padding:6px 12px">#{{ reel.tag }}</span>
+          </div>
+          <sc-if value="{{ front }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+              <p style="margin:0 0 10px;font-size:18px;font-weight:500">@relatable.reels</p>
+              <p style="margin:0;font-size:46px;font-weight:500;letter-spacing:-0.05em;line-height:1">{{ reel.pov }}</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ back }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+              <p style="margin:0;font-size:24px;letter-spacing:-0.03em;line-height:1.15"><span class="serif" style="font-size:30px">Flip side:</span> {{ reel.calm }}</p>
+              <p style="margin:6px 0 0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">A professional looks for</p>
+              <sc-for list="{{ reel.signs }}" as="s" hint-placeholder-count="3">
+                <p style="margin:0;background:#fff;border-radius:18px;padding:12px 16px;font-size:17px;line-height:1.3">{{ s }}</p>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div style="display:flex;gap:8px">
+            <button type="button" onClick="{{ toggleSame }}" aria-pressed="{{ isSame }}" style="font:inherit;font-size:16px;font-weight:600;flex:1;padding:14px;border-radius:999px;border:1.5px solid #111;background:{{ sameBg }};color:{{ sameInk }};cursor:pointer">{{ sameLabel }}</button>
+            <button type="button" onClick="{{ flip }}" style="font:inherit;font-size:16px;font-weight:600;flex:1;padding:14px;border-radius:999px;border:1.5px solid #111;background:transparent;cursor:pointer">{{ flipLabel }}</button>
+            <button type="button" onClick="{{ next }}" aria-label="Next reel" style="font:inherit;width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:none;background:#111;color:#fff;font-size:20px;cursor:pointer">→</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-radius:44px;padding:32px 26px">
+          <div>
+            <p style="margin:0;font-size:15px;font-weight:500">Your result</p>
+            <p style="margin:12px 0 0;font-size:96px;font-weight:300;letter-spacing:-0.07em;line-height:.9">{{ sameCount }}<span style="font-size:40px"> of 6</span></p>
+            <p style="margin:20px 0 0;font-size:24px;letter-spacing:-0.03em;line-height:1.2">Most people relate to most of these. <span class="serif">That's</span> what makes a reel go viral, not what makes a diagnosis.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="lived-voices.html" style="text-align:center;background:#111;color:#fff;border-radius:999px;padding:15px;font-size:16px;font-weight:600">Hear from real people</a>
+            <a href="get-support.html" style="text-align:center;border:1.5px solid #111;border-radius:999px;padding:15px;font-size:16px;font-weight:600">What do I do with this feeling?</a>
+            <button type="button" onClick="{{ restart }}" style="font:inherit;font-size:15px;font-weight:500;background:none;border:none;padding:10px;cursor:pointer;text-decoration:underline">Swipe again</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+const REELS = [
+  { tag: 'adhd', bg: '#FFADE4', pov: 'POV: you have ADHD because you lost your keys again', calm: 'everyone loses keys.', signs: ['A pattern since childhood, not just this semester', 'Shows up in two or more places: home, college, work', 'Really gets in the way of daily life'] },
+  { tag: 'ocd', bg: '#FFF570', pov: 'Signs you have OCD: your bookshelf is colour-coded', calm: 'liking order is a preference.', signs: ['Unwanted, upsetting thoughts that keep coming back', 'Urges to do rituals to calm that anxiety', 'It eats up time, often more than an hour a day'] },
+  { tag: 'anxiety', bg: '#A3DAF5', pov: 'If you hate phone calls, you have anxiety. Period.', calm: 'nerves before a call are normal.', signs: ['Worry on most days, for months', 'Worry that feels impossible to control', 'Body signs: poor sleep, tension, restlessness'] },
+  { tag: 'depression', bg: '#FFA970', pov: 'POV: depression is staying in bed all Sunday', calm: 'a slow Sunday is rest.', signs: ['Low mood or no interest most days, for 2+ weeks', 'Changes in sleep, appetite or energy', 'Hard to get through study, work or chats'] },
+  { tag: 'bpd', bg: '#B4E4DB', pov: 'Overthinking a text for an hour? That’s BPD.', calm: 'overthinking texts is very human.', signs: ['Long-term pattern of intense, fast-changing emotions', 'A strong fear of being left', 'Relationships that often feel unstable'] },
+  { tag: 'autism', bg: '#FFF570', pov: 'Signs you’re autistic: you love your routine', calm: 'lots of people love routine.', signs: ['Lifelong differences in social communication', 'Repetitive behaviours or very focused interests', 'Present from early childhood'] }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, back: false, same: {} }; }
+  renderVals() {
+    const s = this.state || { i: 0, back: false, same: {} };
+    const done = s.i >= REELS.length;
+    const r = REELS[Math.min(s.i, REELS.length - 1)];
+    const isSame = !!s.same[s.i];
+    const sameCount = Object.keys(s.same).filter((k) => s.same[k]).length;
+    return {
+      showReel: !done, showResult: done,
+      reel: { ...r, n: Math.min(s.i, 5) + 1 },
+      front: !s.back, back: s.back,
+      isSame, sameCount,
+      sameLabel: isSame ? 'Same! ♥' : 'Same!',
+      sameBg: isSame ? '#111' : 'transparent', sameInk: isSame ? '#fff' : '#111',
+      flipLabel: s.back ? 'Flip back' : 'Flip it',
+      toggleSame: () => this.setState({ same: { ...s.same, [s.i]: !isSame } }),
+      flip: () => this.setState({ back: !s.back }),
+      next: () => this.setState({ i: s.i + 1, back: false }),
+      restart: () => this.setState({ i: 0, back: false, same: {} })
+    };
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>

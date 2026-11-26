@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did You Mean? — Home</title>
+<meta name="description" content="A gentle spell-check for the words we use about minds. Feel seen? Get seen.">
+<meta property="og:title" content="Did You Mean?">
+<meta property="og:description" content="A gentle spell-check for the words we use about minds. Feel seen? Get seen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0' fill='none' stroke='%23E5484D' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth} body{margin:0;background:#111} *{box-sizing:border-box}
+a{color:inherit;text-decoration:none} [id]{scroll-margin-top:88px} :focus-visible{outline:2px solid #111;outline-offset:3px}
+.wrap{width:100%;max-width:1376px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)} .block{max-width:1376px;margin:0 auto 12px;border-radius:clamp(28px,4vw,48px);padding:clamp(48px,6vw,88px) clamp(20px,4vw,48px)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,64px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px} .learn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px} .w3{grid-column:span 3} .w2{grid-column:span 2} .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em} .wavy{text-decoration:underline wavy #E5484D;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-skip-ink:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform .2s ease,background-color .2s ease,color .2s ease} .btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+.pill{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background-color .2s ease} .pill:hover{background:#fff} .pill[aria-current=page]{background:#111;color:#fff}
+.chip{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #111;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.card{border-radius:32px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:320px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease} .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both} .float{animation:float 6s ease-in-out infinite alternate} .bob{animation:bob 3.4s ease-in-out infinite} .spin{animation:spin 12s ease-in-out infinite alternate}
+.eye{transform-box:fill-box;transform-origin:center;animation:wink 4.5s infinite} .caret{display:inline-block;width:3px;height:.85em;background:#111;margin-left:4px;vertical-align:-0.08em;animation:blink 1s steps(1) infinite}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease-out .5s forwards} .pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both} .marquee{display:flex;width:max-content;animation:slide 40s linear infinite}
+.reveal .it{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)} .reveal.in .it{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}} @keyframes float{to{transform:translateY(-6px)}} @keyframes bob{50%{transform:translateY(-6px)}} @keyframes spin{to{transform:rotate(4deg)}} @keyframes wink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes blink{50%{opacity:0}} @keyframes draw{to{stroke-dashoffset:0}} @keyframes pop{from{opacity:0;transform:translateY(8px)}} @keyframes slide{to{transform:translateX(-50%)}}
+.dots{background-color:#fff;background-image:radial-gradient(rgba(0,0,0,.26) 1.3px,transparent 1.7px);background-size:24px 24px;background-position:12px 12px}
+.intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4vw,48px);padding:24px;transition:transform .9s cubic-bezier(.7,0,.2,1)} .intro.out{transform:translateY(-100%)}
+.deck{display:flex;justify-content:center;align-items:center;perspective:1400px} .fc{width:clamp(130px,17vw,230px);aspect-ratio:3/4;margin:0 clamp(-26px,-2vw,-14px);animation:deal .7s cubic-bezier(.2,.8,.2,1) both}
+.fc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1)} .fc.on .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:clamp(20px,2.4vw,30px);padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid #111;box-shadow:0 14px 30px rgba(0,0,0,.12)} .back{transform:rotateY(180deg)}
+@keyframes deal{from{opacity:0;transform:translateY(120px) rotate(0deg)}} .hero:not(.go) .rise,.hero:not(.go) .draw path{animation-play-state:paused}
+.menu-btn{display:none} @media(max-width:1000px){.cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cards>*{scroll-snap-align:start}.w3,.w2{grid-column:span 3}.w2:last-child{grid-column:span 6}}
+@media(max-width:860px){.split,.stats{grid-template-columns:1fr}.navpills,.nav-arrow{display:none!important}.menu-btn{display:inline-flex}}
+@media(max-width:600px){.nav-cta{display:none!important}.w3,.w2,.w2:last-child{grid-column:span 6}.cards{grid-auto-columns:78%}.card{min-height:260px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal .it{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;color:#111;background:#111;overflow-x:clip">
+
+<!-- INTRO: flash cards -->
+<sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
+  <div class="intro dots {{ introOut }}" role="dialog" aria-label="Welcome to Did You Mean?">
+    <p style="margin:0;display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;letter-spacing:-0.04em">
+      <svg class="bob" width="44" height="24" viewBox="0 0 40 22" aria-hidden="true"><path d="M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="5" r="2" fill="#111"/><circle cx="24" cy="5" r="2" fill="#111"/></svg>did you mean?
+    </p>
+    <div class="deck" aria-hidden="true">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="5">
+        <div class="fc {{ f.on }}" style="animation-delay:{{ f.delay }};transform:rotate({{ f.rot }})">
+          <div class="fc-in">
+            <div class="face" style="background:{{ f.bg }}">
+              <p style="margin:0;font-size:clamp(12px,1vw,14px);font-weight:600;text-transform:uppercase;letter-spacing:.08em">We say</p>
+              <p style="margin:0;font-size:clamp(18px,2vw,28px);letter-spacing:-0.035em;line-height:1.1">{{ f.pre }}<span class="wavy">{{ f.word }}</span>{{ f.post }}</p>
+            </div>
+            <div class="face back" style="background:#fff">
+              <p style="margin:0;font-size:clamp(12px,1vw,14px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#B4232A">Did you mean</p>
+              <p class="serif" style="margin:0;font-size:clamp(22px,2.3vw,36px);line-height:1.05">{{ f.alt }}?</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p aria-live="polite" style="margin:0;min-height:1.2em;font-size:clamp(28px,3.6vw,52px);font-weight:300;letter-spacing:-0.05em;text-align:center">{{ introLine }}</p>
+    <button type="button" class="btn" onClick="{{ skipIntro }}" style="position:absolute;right:20px;bottom:20px;border:1.5px solid #111;background:#fff;min-height:44px;font-size:14px;font-weight:500">Skip intro →</button>
+  </div>
+</sc-if>
+
+<!-- HEADER -->
+<header style="position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06)">
+  <nav aria-label="Main" class="wrap" style="height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-0.04em;flex:0 0 auto">
+      <svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true"><path d="M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="5" r="2" fill="#111"/><circle cx="24" cy="5" r="2" fill="#111"/></svg>
+      did you mean?
+    </a>
+    <div class="navpills" style="display:flex;gap:2px;background:#F0F0F0;border-radius:999px;padding:4px">
+      <a class="pill" href="#try" aria-current="{{ cur.try }}">Try it</a>
+      <a class="pill" href="#facts" aria-current="{{ cur.facts }}">The facts</a>
+      <a class="pill" href="#learn" aria-current="{{ cur.learn }}">Explore</a>
+      <a class="pill" href="feed.html">The Feed</a>
+      <a class="pill" href="words-matter.html">Words Matter</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex:0 0 auto">
+      <a class="btn nav-cta" href="get-support.html" style="border:1.5px solid #111;min-height:42px;font-size:14px;font-weight:500">Need to talk now?</a>
+      <a class="btn nav-arrow" href="get-support.html" aria-label="Get support" style="border:1.5px solid #111;width:42px;min-height:42px;padding:0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="#111" stroke-width="1.6"/></svg></a>
+      <button type="button" class="btn menu-btn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mnav" style="background:#111;color:#fff;border:none;min-height:42px;font-size:14px">Menu</button>
+    </div>
+  </nav>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div id="mnav" class="wrap pop" style="padding-bottom:16px;display:flex;flex-direction:column;gap:4px">
+      <a class="pill" href="#try" onClick="{{ closeMenu }}" style="font-size:18px;padding:12px 16px">Try it</a>
+      <a class="pill" href="#facts" onClick="{{ closeMenu }}" style="font-size:18px;padding:12px 16px">The facts</a>
+      <a class="pill" href="#learn" onClick="{{ closeMenu }}" style="font-size:18px;padding:12px 16px">Explore</a>
+      <a class="pill" href="feed.html" style="font-size:18px;padding:12px 16px">The Feed</a>
+      <a class="pill" href="words-matter.html" style="font-size:18px;padding:12px 16px">Words Matter</a>
+      <a class="pill" href="lived-voices.html" style="font-size:18px;padding:12px 16px">Lived Voices</a>
+      <a class="pill" href="squiggle.html" style="font-size:18px;padding:12px 16px">The Squiggle</a>
+    </div>
+  </sc-if>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section aria-labelledby="hero-h" class="hero dots {{ heroGo }}" style="border-radius:0 0 clamp(28px,4vw,48px) clamp(28px,4vw,48px);padding:clamp(28px,3vw,40px) 0 clamp(56px,6vw,88px)">
+  <div class="wrap">
+    <ul class="cards" aria-label="Everyday phrases and kinder alternatives" style="list-style:none;margin:0;padding:0">
+      <li class="rise" style="animation-delay:0ms"><div class="float" style="height:190px;border-radius:28px;background:#FFADE4;padding:22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:24px;letter-spacing:-0.035em;line-height:1.1">I'm so <span class="wavy">OCD</span><br>about my notes</p><p style="margin:0;font-size:18px">→ <span class="serif" style="font-size:26px">particular</span></p></div></li>
+      <li class="rise" style="animation-delay:80ms"><div class="float" style="animation-delay:-1.2s;height:190px;border-radius:28px;background:#FFF570;padding:22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:24px;letter-spacing:-0.035em;line-height:1.1">my <span class="wavy">ADHD</span><br>is acting up lol</p><p style="margin:0;font-size:18px">→ <span class="serif" style="font-size:26px">distracted</span></p></div></li>
+      <li class="rise" style="animation-delay:160ms"><div class="float" style="animation-delay:-2.4s;height:190px;border-radius:28px;background:#A3DAF5;padding:22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:24px;letter-spacing:-0.035em;line-height:1.1">I'm a bit<br><span class="wavy">bipolar</span> today</p><p style="margin:0;font-size:18px">→ <span class="serif" style="font-size:26px">up and down</span></p></div></li>
+      <li class="rise" style="animation-delay:240ms"><div class="float" style="animation-delay:-3.6s;height:190px;border-radius:28px;background:#FFA970;padding:22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:24px;letter-spacing:-0.035em;line-height:1.1">that exam<br>gave me <span class="wavy">PTSD</span></p><p style="margin:0;font-size:18px">→ <span class="serif" style="font-size:26px">rattled</span></p></div></li>
+      <li class="rise" style="animation-delay:320ms"><div class="float" style="animation-delay:-4.8s;height:190px;border-radius:28px;background:#B4E4DB;padding:22px;display:flex;flex-direction:column;justify-content:space-between"><p style="margin:0;font-size:24px;letter-spacing:-0.035em;line-height:1.1">this weather is<br>so <span class="wavy">depressing</span></p><p style="margin:0;font-size:18px">→ <span class="serif" style="font-size:26px">gloomy</span></p></div></li>
+    </ul>
+
+    <div class="split" style="margin-top:clamp(40px,5vw,72px)">
+      <h1 id="hero-h" class="rise" style="animation-delay:200ms;margin:0;font-weight:300;font-size:clamp(60px,8.6vw,136px);line-height:.9;letter-spacing:-0.065em"><span class="serif">Feel</span> seen?<br>Get <span style="position:relative;display:inline-block">seen<svg class="draw" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-0.06em;width:100%;height:.12em;overflow:visible"><path pathLength="1" d="M0 6Q5 0 10 6T20 6T30 6T40 6T50 6T60 6T70 6T80 6T90 6T100 6" fill="none" stroke="#E5484D" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>.</h1>
+      <figure class="rise" style="animation-delay:400ms;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px">
+        <div style="position:relative;background:#fff;border:1.5px solid #111;border-radius:999px;padding:14px 26px;transform:rotate(-3deg)">
+          <p style="margin:0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-0.03em;white-space:nowrap">psst… <span class="serif" style="font-size:1.2em">did you mean?</span></p>
+          <span aria-hidden="true" style="position:absolute;bottom:-11px;left:50%;width:20px;height:20px;background:#fff;border-right:1.5px solid #111;border-bottom:1.5px solid #111;transform:translateX(-50%) rotate(45deg)"></span>
+        </div>
+        <svg class="bob" viewBox="0 0 320 190" role="img" aria-label="Squig, a friendly red squiggle with eyes" style="width:min(100%,360px);height:auto;margin-top:10px">
+          <path d="M20 120c25-60 55-60 80 0s55 60 80 0 55-60 80 0 30 40 40 20" fill="none" stroke="#E5484D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse class="eye" cx="124" cy="58" rx="9" ry="12" fill="#111"/><ellipse class="eye" cx="160" cy="58" rx="9" ry="12" fill="#111"/>
+          <circle cx="127" cy="53" r="3" fill="#fff"/><circle cx="163" cy="53" r="3" fill="#fff"/>
+          <ellipse cx="108" cy="80" rx="10" ry="6" fill="#FFADE4"/><ellipse cx="176" cy="80" rx="10" ry="6" fill="#FFADE4"/>
+          <path d="M132 80q10 9 20 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <figcaption style="font-size:15px;font-weight:500;color:#555">Hi, I'm Squig. I nudge, never nag.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split rise" style="animation-delay:550ms;margin-top:clamp(32px,4vw,56px);align-items:end">
+      <div>
+        <p style="margin:0;max-width:600px;font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-0.03em;font-weight:500">The internet autocorrects our spelling. Nobody autocorrects our labels. So we made a gentle spell-check for the words we use about minds.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn" href="#try" style="background:#111;color:#fff">Try the Squiggle <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.6"/></svg></a>
+          <a class="btn" href="#facts" style="border:1.5px solid #111">See the facts</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center">
+        <div style="position:relative;padding:24px 40px">
+          <div class="spin" aria-hidden="true" style="position:absolute;inset:0;border:1.5px solid #111;border-radius:50%;transform:rotate(-6deg)"></div>
+          <p style="margin:0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-0.04em;text-align:center;line-height:1;white-space:nowrap"><span class="serif" style="font-size:1.2em">relatable</span> <b style="font-weight:600">≠ diagnosable</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION STRIP -->
+<div aria-hidden="true" style="color:#fff;padding:26px 0;overflow:hidden">
+  <div class="marquee" style="gap:48px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-0.04em;white-space:nowrap;align-items:center">
+    <span>it's a diagnosis, <span class="serif">not an adjective</span></span><span style="color:#E5484D">~</span><span>feel seen? <span class="serif">get seen</span></span><span style="color:#E5484D">~</span><span>relatable <span class="serif">isn't</span> diagnosable</span><span style="color:#E5484D">~</span>
+    <span>it's a diagnosis, <span class="serif">not an adjective</span></span><span style="color:#E5484D">~</span><span>feel seen? <span class="serif">get seen</span></span><span style="color:#E5484D">~</span><span>relatable <span class="serif">isn't</span> diagnosable</span><span style="color:#E5484D">~</span>
+  </div>
+</div>
+
+<div style="padding-inline:12px">
+<!-- NOW YOU TRY -->
+<section id="try" aria-labelledby="try-h" ref="{{ refs.try }}" class="block {{ cls.try }}" style="background:#FFADE4">
+  <div class="it">
+    <p style="margin:0 0 14px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em">Overheard on campus today</p>
+    <p aria-live="off" style="margin:0;min-height:2.25em;font-size:clamp(34px,4.6vw,68px);letter-spacing:-0.05em;line-height:1.1">“{{ h.before }}<span style="position:relative;display:inline-block">{{ h.word }}<sc-if value="{{ h.showSquig }}" hint-placeholder-val="{{ true }}"><svg class="draw" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-0.12em;width:100%;height:.22em;overflow:visible"><path pathLength="1" d="M0 6Q5 0 10 6T20 6T30 6T40 6T50 6T60 6T70 6T80 6T90 6T100 6" fill="none" stroke="#E5484D" stroke-width="3.5" vector-effect="non-scaling-stroke" stroke-linecap="round" style="animation-delay:0s"/></svg></sc-if></span>{{ h.after }}<span class="caret" aria-hidden="true"></span>”</p>
+    <div style="min-height:60px;margin-top:16px">
+      <sc-if value="{{ h.showSugg }}" hint-placeholder-val="{{ true }}">
+        <div class="pop" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:#111;color:#fff;border-radius:999px;padding:8px 10px 8px 18px">
+          <span style="font-size:17px;font-weight:500">Squig: did you mean</span>
+          <sc-for list="{{ h.sugg }}" as="s" hint-placeholder-count="2"><span style="background:#FFF570;color:#111;border-radius:999px;padding:7px 14px;font-size:17px;font-weight:500">{{ s }}</span></sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" class="it" style="display:block;width:100%;height:24px;margin:clamp(40px,5vw,64px) 0;transition-delay:100ms"><path d="M0 12Q25 0 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12T450 12T500 12T550 12T600 12T650 12T700 12T750 12T800 12T850 12T900 12T950 12T1000 12T1050 12T1100 12T1150 12T1200 12" fill="none" stroke="#111" stroke-opacity=".25" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+
+  <div class="split" style="align-items:start">
+    <div class="it" style="transition-delay:150ms">
+      <h2 id="try-h" style="margin:0 0 24px;font-weight:500;font-size:clamp(44px,5.6vw,84px);line-height:.95;letter-spacing:-0.05em">Now <span class="serif">you</span> try.</h2>
+      <form onSubmit="{{ submit }}" style="margin:0">
+        <label for="line" style="display:block;font-size:16px;font-weight:500;margin-bottom:10px">Describe yourself in one line. Nothing is saved.</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="line" type="text" autocomplete="off" value="{{ draft }}" onChange="{{ onType }}" placeholder="e.g. I'm so ADHD today" style="flex:1 1 280px;min-width:0;font:inherit;font-size:clamp(20px,2vw,26px);letter-spacing:-0.03em;min-height:64px;padding:0 24px;border:1.5px solid #111;border-radius:999px;background:#fff">
+          <button type="submit" class="btn" style="background:#111;color:#fff;border:none;min-height:64px;padding:0 28px;font-size:17px">Check it</button>
+        </div>
+        <p aria-live="polite" style="margin:10px 0 0;min-height:22px;font-size:15px;font-weight:500">{{ status }}</p>
+      </form>
+      <p style="margin:18px 0 10px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em">Or pick one</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+          <button type="button" class="chip" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="background:{{ c.bg }};color:{{ c.ink }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="it" style="transition-delay:250ms;background:#111;color:#fff;border-radius:32px;padding:clamp(24px,3vw,36px);min-height:380px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg class="bob" width="44" height="24" viewBox="0 0 40 22" aria-hidden="true"><path d="M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#FF8A8E" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="5" r="2" fill="#fff"/><circle cx="24" cy="5" r="2" fill="#fff"/></svg>
+        <p style="margin:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#ccc">Squig checked</p>
+      </div>
+      <p style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.25;letter-spacing:-0.03em">“{{ before }}<span class="wavy">{{ word }}</span>{{ after }}”</p>
+      <sc-if value="{{ hasMatch }}" hint-placeholder-val="{{ true }}">
+        <div class="pop" style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:16px;color:#ccc">Did you mean</span>
+            <sc-for list="{{ sugg }}" as="s" hint-placeholder-count="3"><span style="background:#FFF570;color:#111;border-radius:999px;padding:7px 14px;font-size:17px;font-weight:500">{{ s }}</span></sc-for>
+          </div>
+          <p style="margin:0;font-size:17px;line-height:1.5;color:#e6e6e6">{{ truth }}</p>
+          <a class="btn" href="words-matter.html" style="align-self:flex-start;border:1.5px solid #fff;min-height:44px;font-size:15px;font-weight:500">More about {{ label }} →</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+        <p class="pop" style="margin:0;font-size:22px;line-height:1.35">No squiggles here. <span class="serif" style="font-size:1.2em">That's</span> a kind way to describe yourself.</p>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section id="facts" aria-labelledby="facts-h" ref="{{ refs.facts }}" class="{{ cls.facts }}" style="max-width:1376px;margin:0 auto 12px">
+  <h2 id="facts-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The facts</h2>
+  <div class="stats">
+    <div class="it dots" style="border-radius:clamp(28px,4vw,48px);padding:clamp(32px,4vw,48px);display:flex;flex-direction:column;gap:24px">
+      <p style="margin:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em">What reels make us think</p>
+      <p style="margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-0.02em;max-width:440px;flex:1">Heavy viewers of ADHD TikToks guessed this many people have ADHD…</p>
+      <p style="margin:0;font-size:clamp(96px,12vw,184px);font-weight:300;letter-spacing:-0.07em;line-height:.85;font-variant-numeric:tabular-nums">{{ n30 }}%</p>
+      <div style="height:14px;border-radius:999px;background:#F0F0F0;overflow:hidden"><div style="width:{{ bar30 }};height:100%;background:#111;border-radius:999px"></div></div>
+    </div>
+    <div class="it" style="transition-delay:120ms;background:#A3DAF5;border-radius:clamp(28px,4vw,48px);padding:clamp(32px,4vw,48px);display:flex;flex-direction:column;gap:24px">
+      <p style="margin:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em">What's actually true</p>
+      <p style="margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-0.02em;max-width:440px;flex:1">…the real figure is closer to <span class="serif" style="font-size:1.25em">this</span>.</p>
+      <p style="margin:0;font-size:clamp(96px,12vw,184px);font-weight:300;letter-spacing:-0.07em;line-height:.85;font-variant-numeric:tabular-nums">{{ n6 }}%</p>
+      <div style="height:14px;border-radius:999px;background:rgba(255,255,255,.6);overflow:hidden"><div style="width:{{ bar6 }};height:100%;background:#E5484D;border-radius:999px"></div></div>
+    </div>
+    <div class="it" style="transition-delay:240ms;grid-column:1/-1;background:#FFF570;border-radius:clamp(28px,4vw,48px);padding:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);align-items:center">
+      <div role="img" aria-label="52 of 100 dots highlighted" style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:360px">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="100"><span style="aspect-ratio:1;border-radius:50%;background:{{ d.c }};transition:background-color .3s ease"></span></sc-for>
+      </div>
+      <div>
+        <p style="margin:0 0 12px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em">Why it happens</p>
+        <p style="margin:0;font-size:clamp(26px,3vw,44px);font-weight:500;letter-spacing:-0.04em;line-height:1.05"><span style="font-variant-numeric:tabular-nums">{{ n52 }}</span> of the top 100 #mentalhealthtips videos had misinformation. <span class="serif">Not your fault</span> for believing them.</p>
+      </div>
+      <p style="grid-column:1/-1;margin:0;font-size:13px;color:#333">Sources: UBC study, PLOS One (2025); The Guardian investigation (2025).</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn" aria-labelledby="learn-h" ref="{{ refs.learn }}" class="block dots {{ cls.learn }}">
+  <div class="split it" style="align-items:end;margin-bottom:clamp(32px,4vw,48px)">
+    <h2 id="learn-h" style="margin:0;font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-0.05em;line-height:1">Learn it, <span class="serif">then</span> take it somewhere real.</h2>
+    <p style="margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45">Five short stops, from spotting the myth to talking to someone who can actually help. Start anywhere.</p>
+  </div>
+  <ul class="learn" style="list-style:none;margin:0;padding:0">
+    <li class="w3 it" style="display:flex"><a href="feed.html" class="card" style="flex:1;background:#FFADE4">
+      <p style="margin:0;font-size:15px;font-weight:600">01</p><h3 style="margin:0;font-weight:500;font-size:clamp(36px,4vw,60px);letter-spacing:-0.05em;line-height:1">The Feed</h3>
+      <p style="margin:0;font-size:17px;line-height:1.45;max-width:420px">Swipe six viral “POV: signs you have…” reels. Each one flips to show what a professional actually looks for.</p>
+      <span class="btn" style="margin-top:auto;align-self:flex-start;border:1.5px solid #111;min-height:44px;font-size:15px;font-weight:500">Open →</span></a></li>
+    <li class="w3 it" style="display:flex;transition-delay:80ms"><a href="words-matter.html" class="card" style="flex:1;background:#FFF570">
+      <p style="margin:0;font-size:15px;font-weight:600">02</p><h3 style="margin:0;font-weight:500;font-size:clamp(36px,4vw,60px);letter-spacing:-0.05em;line-height:1">Words Matter</h3>
+      <p style="margin:0;font-size:17px;line-height:1.45;max-width:420px">Eight labels, explained warmly: how we say it, what it really is, and kinder words to try instead.</p>
+      <span class="btn" style="margin-top:auto;align-self:flex-start;border:1.5px solid #111;min-height:44px;font-size:15px;font-weight:500">Open →</span></a></li>
+    <li class="w2 it" style="display:flex;transition-delay:160ms"><a href="lived-voices.html" class="card" style="flex:1;background:#B4E4DB">
+      <p style="margin:0;font-size:15px;font-weight:600">03</p><h3 style="margin:0;font-weight:500;font-size:clamp(32px,3vw,44px);letter-spacing:-0.05em;line-height:1">Lived Voices</h3>
+      <p style="margin:0;font-size:17px;line-height:1.45">Short stories from people who live with these diagnoses, on what they wish you knew.</p>
+      <span class="btn" style="margin-top:auto;align-self:flex-start;border:1.5px solid #111;min-height:44px;font-size:15px;font-weight:500">Open →</span></a></li>
+    <li class="w2 it" style="display:flex;transition-delay:240ms"><a href="get-support.html" class="card" style="flex:1;background:#FFA970">
+      <p style="margin:0;font-size:15px;font-weight:600">04</p><h3 style="margin:0;font-weight:500;font-size:clamp(32px,3vw,44px);letter-spacing:-0.05em;line-height:1">Take It to Someone Real</h3>
+      <p style="margin:0;font-size:17px;line-height:1.45">Turn a hunch into notes for your first appointment, and find out where to go.</p>
+      <span class="btn" style="margin-top:auto;align-self:flex-start;background:#111;color:#fff;min-height:44px;font-size:15px">Get my notes →</span></a></li>
+    <li class="w2 it" style="display:flex;transition-delay:320ms"><a href="squiggle.html" class="card" style="flex:1;background:#A3DAF5">
+      <p style="margin:0;font-size:15px;font-weight:600">05</p><h3 style="margin:0;font-weight:500;font-size:clamp(32px,3vw,44px);letter-spacing:-0.05em;line-height:1">Install the Squiggle</h3>
+      <p style="margin:0;font-size:17px;line-height:1.45">Bring Squig into your chats, and share your own “I meant…” card.</p>
+      <span class="btn" style="margin-top:auto;align-self:flex-start;border:1.5px solid #111;min-height:44px;font-size:15px;font-weight:500">Open →</span></a></li>
+  </ul>
+</section>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer ref="{{ refs.foot }}" class="{{ cls.foot }}" style="color:#fff;background:#111">
+  <div class="wrap" style="padding-top:clamp(64px,8vw,112px);padding-bottom:40px">
+    <div class="split it" style="align-items:end">
+      <h2 style="margin:0;font-weight:300;font-size:clamp(56px,8vw,120px);letter-spacing:-0.06em;line-height:.92">Let's <span class="serif">talk</span><br>it through.</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <p style="margin:0 0 6px;font-size:17px;line-height:1.45;color:#ccc">You don't need to be sure before you talk to someone.</p>
+        <a class="btn" href="get-support.html" style="background:#fff;color:#111;min-height:56px;font-size:17px">Get My First Appointment notes ↓</a>
+        <a class="btn" href="get-support.html" style="border:1.5px solid #fff;min-height:56px;font-size:17px;font-weight:500">Tele-MANAS · call 14416, free, 24x7</a>
+      </div>
+    </div>
+    <div class="it" style="transition-delay:150ms;margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;font-size:14px;color:#bbb">
+      <div style="display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:18px;letter-spacing:-0.03em"><svg width="36" height="20" viewBox="0 0 40 22" aria-hidden="true"><path d="M2 14c4-8 8-8 12 0s8 8 12 0 8-8 12 0" fill="none" stroke="#FF8A8E" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="5" r="2" fill="#fff"/><circle cx="24" cy="5" r="2" fill="#fff"/></svg>did you mean?</div>
+      <p style="margin:0;line-height:1.5">Not a diagnostic tool. Content reviewed by a clinical psychologist and people with lived experience. Nothing you type is stored.</p>
+      <nav aria-label="Footer" style="display:flex;gap:18px;flex-wrap:wrap;align-content:start"><a href="#top">Back to top ↑</a><a href="words-matter.html">Words Matter</a><a href="lived-voices.html">Lived Voices</a><a href="squiggle.html">The Squiggle</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="btn" href="get-support.html" style="position:fixed;right:16px;bottom:16px;z-index:40;background:#E5484D;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.2)">Need to talk now?</a>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script>
+const EX = [
+  { b: "I'm so ", w: 'OCD', a: ' about my notes', sugg: ['particular', 'organised'] },
+  { b: 'My ', w: 'ADHD', a: ' is acting up lol', sugg: ['distracted', 'scattered'] },
+  { b: "Sorry, I'm a bit ", w: 'bipolar', a: ' today', sugg: ['moody', 'up and down'] },
+  { b: 'That exam gave me ', w: 'PTSD', a: '', sugg: ['rattled', 'shaken'] }
+];
+const TERMS = [
+  { name: 'OCD', re: /\bOCD\b/i, sugg: ['particular', 'organised', 'a neat freak'], truth: 'Real OCD is less about tidy desks and more about intrusive, upsetting thoughts and urges that are hard to switch off.' },
+  { name: 'ADHD', re: /\bADHD\b/i, sugg: ['distracted', 'restless', 'scattered'], truth: 'ADHD is a lifelong condition that affects attention, impulses and energy across home, study and work, usually since childhood.' },
+  { name: 'bipolar disorder', re: /\bbipolar\b/i, sugg: ['moody', 'up and down'], truth: 'Bipolar disorder means episodes of very low and very high mood lasting days to weeks, not a mood swing in one afternoon.' },
+  { name: 'PTSD', re: /\bPTSD\b/i, sugg: ['shaken', 'rattled', 'it stuck with me'], truth: 'PTSD can follow a traumatic event and brings flashbacks, nightmares and feeling on high alert, often for months.' },
+  { name: 'BPD', re: /\bBPD\b/i, sugg: ['intense', 'emotional', 'really hurt'], truth: 'BPD involves long-term patterns of very intense emotions, a strong fear of being left, and unstable relationships.' },
+  { name: 'depression', re: /\bdepress(ed|ion|ing)\b/i, sugg: ['low', 'gloomy', 'flat'], truth: 'Depression is a low mood or loss of interest lasting two weeks or more that makes everyday life hard.' },
+  { name: 'anxiety', re: /\banxiety\b/i, sugg: ['nervous', 'stressed', 'on edge'], truth: 'An anxiety disorder is worry that is hard to control and lasts for months. Nerves before a presentation are normal.' }
+];
+const CHIPS = ["I'm so OCD about my notes", 'My ADHD is acting up lol', "Sorry, I'm a bit bipolar today", 'This weather is so depressing'];
+const SECTIONS = ['try', 'facts', 'learn', 'foot'];
+const FLASH = [
+  { pre: "I'm so ", word: 'OCD', post: ' about my notes', alt: 'particular', bg: '#FFADE4', rot: '-7deg' },
+  { pre: 'my ', word: 'ADHD', post: ' is acting up lol', alt: 'distracted', bg: '#FFF570', rot: '-3deg' },
+  { pre: "I'm a bit ", word: 'bipolar', post: ' today', alt: 'up and down', bg: '#A3DAF5', rot: '1deg' },
+  { pre: 'that exam gave me ', word: 'PTSD', post: '', alt: 'rattled', bg: '#FFA970', rot: '4deg' },
+  { pre: 'this weather is so ', word: 'depressing', post: '', alt: 'gloomy', bg: '#B4E4DB', rot: '8deg' }
+];
+const still = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { draft: CHIPS[0], checked: CHIPS[0], status: '', ex: 0, n: 0, hold: 0, seen: {}, active: '', count: 0, menuOpen: false, flips: 0, intro: 'on' };
+    this.refs_ = {};
+    SECTIONS.forEach((k) => { this.refs_[k] = (el) => this.watch(k, el); });
+  }
+  componentDidMount() {
+    if (still()) { this.setState({ n: 999, count: 1, intro: 'gone' }); return; }
+    this.introTimers = [];
+    FLASH.forEach((_, i) => this.introTimers.push(setTimeout(() => this.setState({ flips: i + 1 }), 1300 + i * 520)));
+    this.introTimers.push(setTimeout(() => this.endIntro(), 1300 + FLASH.length * 520 + 1100));
+    this.timer = setInterval(() => {
+      const s = this.state, e = EX[s.ex], len = (e.b + e.w + e.a).length;
+      if (s.n < len) this.setState({ n: s.n + 1 });
+      else if (s.hold < 70) this.setState({ hold: s.hold + 1 });
+      else this.setState({ ex: (s.ex + 1) % EX.length, n: 0, hold: 0 });
+    }, 55);
+  }
+  endIntro() {
+    if (this.state.intro !== 'on') return;
+    (this.introTimers || []).forEach(clearTimeout);
+    this.setState({ intro: 'out', flips: FLASH.length });
+    this.introTimers = [setTimeout(() => this.setState({ intro: 'gone' }), 950)];
+  }
+  componentWillUnmount() { (this.introTimers || []).forEach(clearTimeout); clearInterval(this.timer); if (this.io) this.io.disconnect(); if (this.spy) this.spy.disconnect(); }
+  watch(key, el) {
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { this.mark(key); return; }
+    if (!this.keys) this.keys = new Map();
+    if (this.keys.get(el) === key) return;
+    this.keys.set(el, key);
+    if (!this.io) {
+      this.io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { this.mark(this.keys.get(en.target)); this.io.unobserve(en.target); }
+      }), { threshold: 0.12 });
+      this.spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) this.setState({ active: this.keys.get(en.target) });
+      }), { rootMargin: '-45% 0px -50% 0px' });
+    }
+    this.io.observe(el); this.spy.observe(el);
+  }
+  mark(key) {
+    if (this.state.seen[key]) return;
+    this.setState((s) => ({ seen: { ...s.seen, [key]: true } }));
+    if (key === 'facts') this.countUp();
+  }
+  countUp() {
+    if (this.counting) return; this.counting = true;
+    if (still() || typeof requestAnimationFrame === 'undefined') { this.setState({ count: 1 }); return; }
+    const t0 = Date.now(), dur = 1400;
+    const step = () => { const p = Math.min(1, (Date.now() - t0) / dur); this.setState({ count: 1 - Math.pow(1 - p, 3) }); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state;
+    const e = EX[s.ex], bl = e.b.length, wl = e.w.length, full = e.b + e.w + e.a, n = Math.min(s.n, full.length);
+    const h = { before: full.slice(0, Math.min(n, bl)), word: n > bl ? full.slice(bl, Math.min(n, bl + wl)) : '', after: n > bl + wl ? full.slice(bl + wl, n) : '', showSquig: n >= bl + wl, showSugg: n >= full.length, sugg: e.sugg };
+    const text = s.checked || '';
+    let hit = null, at = -1, len = 0;
+    TERMS.forEach((t) => { const m = text.match(t.re); if (m && (at === -1 || m.index < at)) { hit = t; at = m.index; len = m[0].length; } });
+    const c = s.count, n6 = Math.round(6 * c);
+    const cls = {}, cur = {};
+    SECTIONS.forEach((k) => { cls[k] = s.seen[k] ? 'reveal in' : 'reveal'; cur[k] = s.active === k ? 'page' : 'false'; });
+    return {
+      showIntro: s.intro !== 'gone', introOut: s.intro === 'out' ? 'out' : '', heroGo: s.intro === 'on' ? '' : 'go',
+      introLine: s.flips >= FLASH.length ? 'Feel seen? Get seen.' : 'Words we use every day…',
+      skipIntro: () => this.endIntro(),
+      flash: FLASH.map((f, i) => ({ ...f, on: s.flips > i ? 'on' : '', delay: (i * 120) + 'ms' })),
+      h, cls, cur, refs: this.refs_, menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      draft: s.draft, status: s.status,
+      before: hit ? text.slice(0, at) : text, word: hit ? text.slice(at, at + len) : '', after: hit ? text.slice(at + len) : '',
+      hasMatch: !!hit, noMatch: !hit, sugg: hit ? hit.sugg : [], truth: hit ? hit.truth : '', label: hit ? hit.name : '',
+      onType: (ev) => this.setState({ draft: ev.target.value, status: '' }),
+      submit: (ev) => {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        const v = (s.draft || '').trim();
+        if (!v) { this.setState({ status: 'Type a line first, then press Check it.' }); return; }
+        this.setState({ checked: v, status: 'Checked. Here’s what Squig noticed →' });
+      },
+      chips: CHIPS.map((t) => { const on = s.checked === t; return { label: t, on: on ? 'true' : 'false', bg: on ? '#111' : 'transparent', ink: on ? '#fff' : '#111', pick: () => this.setState({ draft: t, checked: t, status: 'Checked. Here’s what Squig noticed →' }) }; }),
+      n30: Math.round(30 * c), n6: c >= 1 ? '5–6' : String(n6), n52: Math.round(52 * c),
+      bar30: (30 * c).toFixed(1) + '%', bar6: (6 * c).toFixed(1) + '%',
+      dots: Array.from({ length: 100 }, (_, i) => ({ c: i < Math.round(52 * c) ? '#E5484D' : 'rgba(0,0,0,.14)' }))
+    };
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>
